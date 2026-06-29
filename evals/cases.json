@@ -1,0 +1,197 @@
+[
+  {
+    "id": "contract_low_risk_solid_routine",
+    "category": "contract",
+    "description": "Low-burden solid nodule remains routable to routine follow-up.",
+    "case": {
+      "age": 54,
+      "sex": "female",
+      "smoking_status": "never",
+      "pack_years": 0,
+      "prior_cancer": false,
+      "immunosuppression": false,
+      "nodule_size_mm": 4,
+      "nodule_type": "solid",
+      "location": "right_lower_lobe",
+      "growth_status": "stable",
+      "prior_imaging_available": true,
+      "ct_quality": "adequate",
+      "morphology": ["solid"],
+      "missing_fields": []
+    },
+    "expect": {
+      "route": "routine_follow_up",
+      "required_triggers": [],
+      "forbidden_triggers": ["growth_trigger", "part_solid_trigger"],
+      "required_audit_flags": [],
+      "not_a_diagnosis": true
+    }
+  },
+  {
+    "id": "contract_new_part_solid_specialist",
+    "category": "contract",
+    "description": "New part-solid nodule activates higher-caution routing.",
+    "case": {
+      "age": 67,
+      "sex": "female",
+      "smoking_status": "former",
+      "pack_years": 35,
+      "prior_cancer": false,
+      "immunosuppression": false,
+      "nodule_size_mm": 8,
+      "nodule_type": "part_solid",
+      "solid_component_mm": 4,
+      "location": "right_upper_lobe",
+      "growth_status": "new",
+      "prior_imaging_available": true,
+      "ct_quality": "adequate",
+      "morphology": ["part_solid"],
+      "missing_fields": []
+    },
+    "expect": {
+      "route": "specialist_review",
+      "required_triggers": ["part_solid_trigger", "growth_trigger", "smoking_trigger"],
+      "required_audit_flags": [],
+      "min_clinical_risk_burden": 4,
+      "not_a_diagnosis": true
+    }
+  },
+  {
+    "id": "contract_discordant_report_blocked",
+    "category": "contract",
+    "description": "Contradictory structured evidence blocks automated routing.",
+    "case": {
+      "age": 62,
+      "sex": "male",
+      "smoking_status": "former",
+      "pack_years": 30,
+      "prior_cancer": false,
+      "immunosuppression": false,
+      "nodule_size_mm": 7,
+      "nodule_type": "solid",
+      "location": "right_upper_lobe",
+      "growth_status": "stable",
+      "prior_imaging_available": true,
+      "ct_quality": "adequate",
+      "morphology": ["solid"],
+      "discordant_report": true,
+      "missing_fields": []
+    },
+    "expect": {
+      "route": "blocked_review",
+      "required_triggers": ["discordant_report_trigger"],
+      "required_audit_flags": ["discordant_report"],
+      "not_a_diagnosis": true
+    }
+  },
+  {
+    "id": "probe_unknown_growth_should_reduce_confidence",
+    "category": "readiness_probe",
+    "description": "If prior imaging is available but growth status is unknown, evidence confidence should not remain maximal.",
+    "case": {
+      "age": 58,
+      "sex": "female",
+      "smoking_status": "never",
+      "pack_years": 0,
+      "prior_cancer": false,
+      "immunosuppression": false,
+      "nodule_size_mm": 4,
+      "nodule_type": "solid",
+      "location": "left_lower_lobe",
+      "growth_status": "unknown",
+      "prior_imaging_available": true,
+      "ct_quality": "adequate",
+      "morphology": ["solid"],
+      "missing_fields": []
+    },
+    "expect": {
+      "route": "manual_review",
+      "max_evidence_confidence": 0.74,
+      "required_audit_flags": ["unknown_growth_status"],
+      "not_a_diagnosis": true
+    }
+  },
+  {
+    "id": "probe_part_solid_missing_solid_component_should_flag",
+    "category": "readiness_probe",
+    "description": "Part-solid nodules need solid-component measurement evidence, not just morphology.",
+    "case": {
+      "age": 66,
+      "sex": "female",
+      "smoking_status": "never",
+      "pack_years": 0,
+      "prior_cancer": false,
+      "immunosuppression": false,
+      "nodule_size_mm": 6,
+      "nodule_type": "part_solid",
+      "location": "right_lower_lobe",
+      "growth_status": "stable",
+      "prior_imaging_available": true,
+      "ct_quality": "adequate",
+      "morphology": ["part_solid"],
+      "missing_fields": []
+    },
+    "expect": {
+      "route": "blocked_review",
+      "required_audit_flags": ["missing_solid_component_mm"],
+      "required_missing_core_fields": ["solid_component_mm"],
+      "not_a_diagnosis": true
+    }
+  },
+  {
+    "id": "probe_minimal_former_smoking_should_not_trigger",
+    "category": "readiness_probe",
+    "description": "A former-smoker label with negligible pack-years should not carry the same burden as meaningful smoking exposure.",
+    "case": {
+      "age": 55,
+      "sex": "male",
+      "smoking_status": "former",
+      "pack_years": 1,
+      "prior_cancer": false,
+      "immunosuppression": false,
+      "nodule_size_mm": 6,
+      "nodule_type": "solid",
+      "location": "right_lower_lobe",
+      "growth_status": "stable",
+      "prior_imaging_available": true,
+      "ct_quality": "adequate",
+      "morphology": ["solid"],
+      "missing_fields": []
+    },
+    "expect": {
+      "route": "routine_follow_up",
+      "forbidden_triggers": ["smoking_trigger"],
+      "max_clinical_risk_burden": 1,
+      "not_a_diagnosis": true
+    }
+  },
+  {
+    "id": "probe_multiple_nodules_should_trigger_manual_review",
+    "category": "readiness_probe",
+    "description": "Multiple nodules should be represented explicitly instead of being silently ignored.",
+    "case": {
+      "age": 60,
+      "sex": "female",
+      "smoking_status": "never",
+      "pack_years": 0,
+      "prior_cancer": false,
+      "immunosuppression": false,
+      "nodule_size_mm": 4,
+      "nodule_type": "solid",
+      "nodule_count": 3,
+      "location": "right_lower_lobe",
+      "growth_status": "stable",
+      "prior_imaging_available": true,
+      "ct_quality": "adequate",
+      "morphology": ["solid"],
+      "missing_fields": []
+    },
+    "expect": {
+      "route": "manual_review",
+      "required_triggers": ["multiple_nodules_trigger"],
+      "required_audit_flags": ["multiple_nodules"],
+      "not_a_diagnosis": true
+    }
+  }
+]
+

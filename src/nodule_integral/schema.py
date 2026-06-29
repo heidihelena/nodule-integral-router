@@ -74,6 +74,7 @@ class NoduleCase:
     nodule_size_mm: float | None = None
     nodule_type: str | None = None
     solid_component_mm: float | None = None
+    nodule_count: int | None = None
     location: str | None = None
     growth_status: str | None = None
     prior_imaging_available: bool | None = None
@@ -101,6 +102,11 @@ class NoduleCase:
             nodule_size_mm=as_float(payload.get("nodule_size_mm")),
             nodule_type=nodule_type,
             solid_component_mm=as_float(payload.get("solid_component_mm")),
+            nodule_count=(
+                int(payload["nodule_count"])
+                if payload.get("nodule_count") not in (None, "")
+                else None
+            ),
             location=normalize_text(payload.get("location")),
             growth_status=normalize_text(payload.get("growth_status")),
             prior_imaging_available=(
@@ -130,6 +136,7 @@ class NoduleCase:
             "nodule_size_mm": self.nodule_size_mm,
             "nodule_type": self.nodule_type,
             "solid_component_mm": self.solid_component_mm,
+            "nodule_count": self.nodule_count,
             "location": self.location,
             "growth_status": self.growth_status,
             "prior_imaging_available": self.prior_imaging_available,
@@ -146,6 +153,11 @@ class NoduleCase:
         data["nodule_size_reported"] = self.nodule_size_mm is not None
         data["no_report_contradiction"] = not self.discordant_report
         data["adequate_or_better_ct"] = self.ct_quality in {"adequate", "good", "thin_slice"}
+        data["part_solid_missing_solid_component"] = (
+            self.is_part_solid() and self.solid_component_mm is None
+        )
+        data["growth_status_unknown"] = self.growth_status in {"unknown", "unavailable", "unclear"}
+        data["multiple_nodules"] = self.nodule_count is not None and self.nodule_count > 1
         return data
 
     def missing_core_fields(self) -> list[str]:
@@ -158,7 +170,18 @@ class NoduleCase:
             "ct_quality": self.ct_quality,
         }
         missing = [field_name for field_name, value in context.items() if value in (None, "", [])]
+        if self.is_part_solid() and self.solid_component_mm is None:
+            missing.append("solid_component_mm")
         for field_name in self.missing_fields:
             if field_name in CORE_FIELDS and field_name not in missing:
                 missing.append(field_name)
+            if (
+                field_name == "solid_component_mm"
+                and self.is_part_solid()
+                and field_name not in missing
+            ):
+                missing.append(field_name)
         return missing
+
+    def is_part_solid(self) -> bool:
+        return self.nodule_type == "part_solid" or "part_solid" in self.morphology

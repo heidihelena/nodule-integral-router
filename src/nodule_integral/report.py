@@ -54,6 +54,12 @@ def build_audit_flags(
         flags.append(f"missing_core_fields:{fields}")
     if evidence_confidence < 0.5:
         flags.append("evidence_confidence_below_block_threshold")
+    if context["growth_status_unknown"]:
+        flags.append("unknown_growth_status")
+    if context["part_solid_missing_solid_component"]:
+        flags.append("missing_solid_component_mm")
+    if context["multiple_nodules"]:
+        flags.append("multiple_nodules")
     if "missing_prior_imaging_trigger" in trigger_names:
         flags.append("missing_prior_imaging")
     if "poor_image_quality_trigger" in trigger_names:

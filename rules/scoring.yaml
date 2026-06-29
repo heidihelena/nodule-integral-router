@@ -54,6 +54,7 @@ clinical_risk_burden:
 
 evidence_confidence:
   cap_if_missing_core_fields: 0.49
+  cap_if_unknown_growth_status: 0.74
   rules:
     - name: thin_slice_or_adequate_ct_available
       condition:
@@ -95,6 +96,18 @@ evidence_confidence:
 
 exception_burden:
   rules:
+    - name: unknown_growth_status
+      condition:
+        trigger: unknown_growth_status_trigger
+      points: 1
+      rationale: Unknown growth status adds exception burden.
+
+    - name: multiple_nodules
+      condition:
+        trigger: multiple_nodules_trigger
+      points: 1
+      rationale: Multiple nodules add exception burden.
+
     - name: missing_prior_imaging
       condition:
         trigger: missing_prior_imaging_trigger
@@ -124,4 +137,3 @@ exception_burden:
         trigger: immunosuppression_trigger
       points: 2
       rationale: Immunosuppression adds exception burden.
-

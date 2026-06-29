@@ -54,6 +54,9 @@ def score_case(
     cap = rules["evidence_confidence"].get("cap_if_missing_core_fields")
     if cap is not None and context["missing_core_fields"]:
         evidence_value = min(evidence_value, float(cap))
+    cap = rules["evidence_confidence"].get("cap_if_unknown_growth_status")
+    if cap is not None and context["growth_status_unknown"]:
+        evidence_value = min(evidence_value, float(cap))
 
     return ScoreResult(
         clinical_risk_burden=clinical_value,
