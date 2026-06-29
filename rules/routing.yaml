@@ -1,0 +1,54 @@
+routes:
+  blocked_review:
+    name: blocked_review
+    if_any:
+      - metric: evidence_confidence
+        op: "<"
+        value: 0.50
+      - metric: missing_core_fields
+        op: is_true
+      - trigger: discordant_report_trigger
+    rationale: Evidence is insufficient or contradictory, so routing is blocked pending review.
+
+  specialist_review:
+    name: specialist_review
+    if_any:
+      - metric: clinical_risk_burden
+        op: ">="
+        value: 4
+      - metric: exception_burden
+        op: ">="
+        value: 3
+      - trigger: growth_trigger
+      - trigger: part_solid_trigger
+      - trigger: prior_cancer_trigger
+    rationale: Higher caution triggers or burden thresholds require specialist review.
+
+  manual_review:
+    name: manual_review
+    if_any:
+      - metric: clinical_risk_burden
+        op: ">="
+        value: 2
+      - metric: evidence_confidence
+        op: "<"
+        value: 0.75
+      - metric: exception_burden
+        op: ">="
+        value: 1
+    rationale: Intermediate burden or uncertainty requires manual review.
+
+  routine_follow_up:
+    name: routine_follow_up
+    if_all:
+      - metric: clinical_risk_burden
+        op: "<"
+        value: 2
+      - metric: evidence_confidence
+        op: ">="
+        value: 0.75
+      - metric: exception_burden
+        op: "=="
+        value: 0
+    rationale: Low burden and sufficient evidence support routine follow-up routing.
+

@@ -1,0 +1,17 @@
+{
+  "age": 70,
+  "sex": "female",
+  "smoking_status": "former",
+  "pack_years": 15,
+  "prior_cancer": true,
+  "immunosuppression": false,
+  "nodule_size_mm": 5,
+  "nodule_type": "solid",
+  "location": "right_lower_lobe",
+  "growth_status": "stable",
+  "prior_imaging_available": true,
+  "ct_quality": "adequate",
+  "morphology": ["solid"],
+  "missing_fields": []
+}
+

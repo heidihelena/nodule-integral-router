@@ -1,0 +1,13 @@
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+*.pyc
+dist/
+node_modules/
+target/
+*.db
+*.sqlite
+*.parquet
+

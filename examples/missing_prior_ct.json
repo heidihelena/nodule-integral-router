@@ -1,0 +1,17 @@
+{
+  "age": 61,
+  "sex": "male",
+  "smoking_status": "former",
+  "pack_years": 10,
+  "prior_cancer": false,
+  "immunosuppression": false,
+  "nodule_size_mm": 5,
+  "nodule_type": "solid",
+  "location": "left_lower_lobe",
+  "growth_status": "unknown",
+  "prior_imaging_available": false,
+  "ct_quality": "adequate",
+  "morphology": ["solid"],
+  "missing_fields": []
+}
+

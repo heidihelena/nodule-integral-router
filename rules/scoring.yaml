@@ -1,0 +1,127 @@
+clinical_risk_burden:
+  rules:
+    - name: size_6_to_8_mm
+      condition:
+        all:
+          - field: nodule_size_mm
+            op: ">="
+            value: 6
+          - field: nodule_size_mm
+            op: "<="
+            value: 8
+      points: 1
+      rationale: Nodule size between 6 and 8 mm adds clinical burden.
+
+    - name: size_over_8_mm
+      condition:
+        field: nodule_size_mm
+        op: ">"
+        value: 8
+      points: 2
+      rationale: Nodule size above 8 mm adds clinical burden.
+
+    - name: part_solid
+      condition:
+        trigger: part_solid_trigger
+      points: 2
+      rationale: Part-solid morphology increases caution burden.
+
+    - name: spiculated
+      condition:
+        field: morphology
+        op: contains
+        value: spiculated
+      points: 2
+      rationale: Spiculation increases clinical burden.
+
+    - name: upper_lobe
+      condition:
+        trigger: upper_lobe_trigger
+      points: 1
+      rationale: Upper-lobe location adds clinical burden.
+
+    - name: smoking_history
+      condition:
+        trigger: smoking_trigger
+      points: 1
+      rationale: Smoking history increases baseline clinical burden.
+
+    - name: growth_or_new
+      condition:
+        trigger: growth_trigger
+      points: 2
+      rationale: New or growing status adds clinical burden.
+
+evidence_confidence:
+  cap_if_missing_core_fields: 0.49
+  rules:
+    - name: thin_slice_or_adequate_ct_available
+      condition:
+        any:
+          - field: thin_slice_ct_available
+            op: is_true
+          - field: adequate_or_better_ct
+            op: is_true
+      weight: 0.25
+      rationale: Adequate CT data supports evidence confidence.
+
+    - name: prior_imaging_available
+      condition:
+        field: prior_imaging_available
+        op: is_true
+      weight: 0.25
+      rationale: Prior imaging supports change assessment.
+
+    - name: nodule_size_reported
+      condition:
+        field: nodule_size_reported
+        op: is_true
+      weight: 0.20
+      rationale: Reported nodule size supports routing.
+
+    - name: morphology_reported
+      condition:
+        field: morphology_reported
+        op: is_true
+      weight: 0.20
+      rationale: Reported morphology supports routing.
+
+    - name: no_report_contradiction
+      condition:
+        field: no_report_contradiction
+        op: is_true
+      weight: 0.10
+      rationale: No report contradiction supports routing.
+
+exception_burden:
+  rules:
+    - name: missing_prior_imaging
+      condition:
+        trigger: missing_prior_imaging_trigger
+      points: 1
+      rationale: Missing prior imaging adds exception burden.
+
+    - name: poor_image_quality
+      condition:
+        trigger: poor_image_quality_trigger
+      points: 1
+      rationale: Poor image quality adds exception burden.
+
+    - name: discordant_measurement
+      condition:
+        trigger: discordant_report_trigger
+      points: 2
+      rationale: Discordant report data adds exception burden.
+
+    - name: prior_cancer
+      condition:
+        trigger: prior_cancer_trigger
+      points: 2
+      rationale: Prior cancer adds exception burden.
+
+    - name: immunosuppression
+      condition:
+        trigger: immunosuppression_trigger
+      points: 2
+      rationale: Immunosuppression adds exception burden.
+

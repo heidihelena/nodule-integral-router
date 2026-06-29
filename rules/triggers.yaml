@@ -1,0 +1,109 @@
+triggers:
+  size_trigger:
+    condition:
+      field: nodule_size_mm
+      op: ">="
+      value: 6
+    rationale: Nodule size at or above 6 mm activates a size-aware review regime.
+    effects:
+      regime: size_aware
+
+  size_over_8_trigger:
+    condition:
+      field: nodule_size_mm
+      op: ">"
+      value: 8
+    rationale: Nodule size above 8 mm increases decision burden.
+    effects:
+      regime: higher_caution
+
+  subsolid_trigger:
+    condition:
+      field: morphology
+      op: contains_any
+      value: [part_solid, ground_glass, non_solid, subsolid]
+    rationale: Subsolid morphology changes the nodule decision regime.
+    effects:
+      regime: subsolid
+
+  part_solid_trigger:
+    condition:
+      field: morphology
+      op: contains
+      value: part_solid
+    rationale: Part-solid morphology activates a higher-caution regime.
+    effects:
+      regime: part_solid
+
+  growth_trigger:
+    condition:
+      field: growth_status
+      op: in
+      value: [new, growing, increased]
+    rationale: New or growing nodule activates review escalation.
+    effects:
+      review_threshold_delta: -1
+
+  upper_lobe_trigger:
+    condition:
+      field: location
+      op: in
+      value: [right_upper_lobe, left_upper_lobe, upper_lobe]
+    rationale: Upper-lobe location contributes to clinical risk burden.
+    effects:
+      burden_axis: clinical
+
+  smoking_trigger:
+    condition:
+      any:
+        - field: smoking_status
+          op: in
+          value: [current, former]
+        - field: pack_years
+          op: ">="
+          value: 20
+    rationale: Smoking history increases clinical risk burden.
+    effects:
+      burden_axis: clinical
+
+  prior_cancer_trigger:
+    condition:
+      field: prior_cancer
+      op: is_true
+    rationale: Prior cancer is an exception requiring higher-caution review.
+    effects:
+      burden_axis: exception
+
+  immunosuppression_trigger:
+    condition:
+      field: immunosuppression
+      op: is_true
+    rationale: Immunosuppression is an exception requiring higher-caution review.
+    effects:
+      burden_axis: exception
+
+  missing_prior_imaging_trigger:
+    condition:
+      field: prior_imaging_available
+      op: is_false
+    rationale: Missing prior imaging lowers evidence confidence.
+    effects:
+      burden_axis: exception
+
+  poor_image_quality_trigger:
+    condition:
+      field: ct_quality
+      op: in
+      value: [poor, limited, inadequate]
+    rationale: Limited image quality lowers evidence confidence.
+    effects:
+      burden_axis: exception
+
+  discordant_report_trigger:
+    condition:
+      field: discordant_report
+      op: is_true
+    rationale: Discordant report data blocks automated routing.
+    effects:
+      blocking: true
+

@@ -1,0 +1,47 @@
+[project]
+name = "nodule-integral-router"
+version = "0.1.0"
+description = "Research router for trigger-gated pulmonary nodule review routing and audit logic."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Vahtian" }]
+dependencies = ["PyYAML>=6.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+nodule-integral = "nodule_integral.cli:main"
+nodule-integral-router = "nodule_integral.cli:main"
+
+[project.optional-dependencies]
+analytics = ["duckdb>=1.0", "pyarrow>=15.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nodule_integral"]
+
+[dependency-groups]
+dev = [
+  "pre-commit>=3.7",
+  "pytest>=8.0",
+  "pyright>=1.1",
+  "ruff>=0.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
