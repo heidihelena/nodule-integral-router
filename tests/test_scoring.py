@@ -11,6 +11,7 @@ def test_scoring_uses_three_axes() -> None:
             "pack_years": 35,
             "nodule_size_mm": 8,
             "nodule_type": "part_solid",
+            "solid_component_mm": 4,
             "location": "right_upper_lobe",
             "growth_status": "new",
             "prior_imaging_available": True,
@@ -41,5 +42,5 @@ def test_missing_prior_imaging_lowers_evidence_and_adds_exception() -> None:
     triggers = evaluate_triggers(case)
     scores = score_case(case, triggers)
 
-    assert scores.evidence_confidence == 0.75
-    assert scores.exception_burden == 1
+    assert scores.evidence_confidence == 0.74
+    assert scores.exception_burden == 2

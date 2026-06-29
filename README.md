@@ -52,7 +52,7 @@ uv run pyright
 
 ## Desktop scaffold
 
-The Tauri/React scaffold requires Node `>=22.12.0`. This machine now uses Homebrew Node `26.4.0`. It still has no `cargo` binary on PATH, so the frontend can be built but the Tauri shell cannot be compiled here yet. Once Rust is installed:
+The Tauri/React scaffold requires Node `>=22.12.0`. This machine now uses Homebrew Node `26.4.0`, and Rust/Cargo are available for the Tauri shell.
 
 ```bash
 npm install

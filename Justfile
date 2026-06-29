@@ -26,6 +26,12 @@ typecheck:
     npm run test
     cargo check
 
+eval:
+    PYTHONPATH=src uv run python evals/run_evals.py
+
+eval-strict:
+    PYTHONPATH=src uv run python evals/run_evals.py --strict
+
 run:
     PYTHONPATH=src uv run python -m nodule_integral examples/part_solid_growth.json --markdown
 

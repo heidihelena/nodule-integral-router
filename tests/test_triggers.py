@@ -41,3 +41,40 @@ def test_trigger_does_not_equal_diagnosis() -> None:
 
     assert trigger_names
     assert "malignancy" not in " ".join(trigger_names)
+
+
+def test_minimal_former_smoking_does_not_activate_smoking_trigger() -> None:
+    case = NoduleCase.from_dict(
+        {
+            "age": 55,
+            "smoking_status": "former",
+            "pack_years": 1,
+            "nodule_size_mm": 6,
+            "nodule_type": "solid",
+            "growth_status": "stable",
+            "prior_imaging_available": True,
+            "ct_quality": "adequate",
+        }
+    )
+
+    names = {trigger.name for trigger in evaluate_triggers(case)}
+
+    assert "smoking_trigger" not in names
+
+
+def test_multiple_nodules_trigger_is_active() -> None:
+    case = NoduleCase.from_dict(
+        {
+            "age": 60,
+            "nodule_size_mm": 4,
+            "nodule_type": "solid",
+            "nodule_count": 3,
+            "growth_status": "stable",
+            "prior_imaging_available": True,
+            "ct_quality": "adequate",
+        }
+    )
+
+    names = {trigger.name for trigger in evaluate_triggers(case)}
+
+    assert "multiple_nodules_trigger" in names

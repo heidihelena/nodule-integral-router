@@ -44,6 +44,15 @@ triggers:
     effects:
       review_threshold_delta: -1
 
+  unknown_growth_status_trigger:
+    condition:
+      field: growth_status
+      op: in
+      value: [unknown, unavailable, unclear]
+    rationale: Unknown growth status lowers evidence confidence and requires review.
+    effects:
+      burden_axis: exception
+
   upper_lobe_trigger:
     condition:
       field: location
@@ -55,16 +64,21 @@ triggers:
 
   smoking_trigger:
     condition:
-      any:
-        - field: smoking_status
-          op: in
-          value: [current, former]
-        - field: pack_years
-          op: ">="
-          value: 20
+      field: pack_years
+      op: ">="
+      value: 20
     rationale: Smoking history increases clinical risk burden.
     effects:
       burden_axis: clinical
+
+  multiple_nodules_trigger:
+    condition:
+      field: nodule_count
+      op: ">"
+      value: 1
+    rationale: Multiple nodules activate a manual review regime.
+    effects:
+      burden_axis: exception
 
   prior_cancer_trigger:
     condition:
@@ -106,4 +120,3 @@ triggers:
     rationale: Discordant report data blocks automated routing.
     effects:
       blocking: true
-
