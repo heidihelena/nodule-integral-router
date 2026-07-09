@@ -32,14 +32,22 @@ Optional fields may add burden or exception context, but the engine must not inv
 The v1 output contains:
 
 - `active_triggers`
+- `trigger_details`
 - `clinical_risk_burden`
 - `evidence_confidence`
 - `exception_burden`
 - `route`
+- `route_details`
 - `audit_flags`
 - `rationale`
+- `ruleset_fingerprint`
+- `missing_core_fields`
 - `safety_boundary`
 - `not_a_diagnosis`
 
 Allowed routes are `routine_follow_up`, `manual_review`, `specialist_review`, and `blocked_review`.
 
+`trigger_details` carries the short reason for each active trigger. `route_details`
+carries the matched rule, deciding conditions, and burden threshold conditions
+from the YAML rules. `ruleset_fingerprint` identifies the local rule files used
+for the run; it is not a clinical guideline version.

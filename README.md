@@ -1,24 +1,24 @@
 Nodule Integral Router is a research prototype for routing pulmonary nodule cases through explicit triggers, multi-axis decision burden scoring, and auditable review logic. It is not a diagnostic model, guideline engine, or malignancy predictor.
 
-## Product shape
-
-This repo starts with the deterministic core:
+## Pipeline
 
 ```text
 case JSON -> trigger activation -> burden scores -> route decision -> audit report
 ```
 
-The desktop stack is scaffolded around that core:
+The deterministic core lives in Python. The desktop shell uses Tauri 2, React,
+TypeScript, and Vite, with Rust acting as the local boundary that calls the
+Python router.
 
-- Rust and Tauri 2 for the trusted local desktop boundary.
-- Python for the research, scoring, validation, and simulation engine.
-- TypeScript, React, and Vite for UI orchestration.
-- SQLite for local app state.
-- DuckDB and Parquet for later analytical tables and reproducible exchange.
+## Safety Boundary
 
-## Safety boundary
+The output is routing and audit support only. The engine must not output:
 
-The output is routing and audit support only. The engine must not output a diagnosis, malignancy probability, treatment instruction, or autonomous clinical recommendation.
+- diagnosis
+- malignancy probability
+- treatment instruction
+- autonomous clinical recommendation
+- clinical guideline compliance claim
 
 Allowed route labels:
 
@@ -27,42 +27,69 @@ Allowed route labels:
 - `specialist_review`
 - `blocked_review`
 
-## Quick start
+Every successful output must include:
 
-Run the core directly:
+- `safety_boundary: "research_sandbox_not_diagnostic"`
+- `not_a_diagnosis: true`
 
-```bash
-PYTHONPATH=src python3 -m nodule_integral examples/part_solid_growth.json --markdown
-```
+## Install
 
-Run tests:
-
-```bash
-PYTHONPATH=src pytest
-```
-
-With `uv`, the intended development loop is:
+Python dependencies:
 
 ```bash
 uv sync
-uv run pytest
-uv run ruff check .
-uv run pyright
 ```
 
-## Desktop scaffold
-
-The Tauri/React scaffold requires Node `>=22.12.0`. This machine now uses Homebrew Node `26.4.0`, and Rust/Cargo are available for the Tauri shell.
+Frontend dependencies:
 
 ```bash
 npm install
+```
+
+The frontend package accepts Node `^20.19.0 || >=22.12.0`.
+
+## CLI Usage
+
+JSON output is the default:
+
+```bash
+uv run nodule-integral examples/part_solid_growth.json
+```
+
+Explicit JSON mode:
+
+```bash
+uv run nodule-integral-router --json examples/part_solid_growth.json
+```
+
+Short Markdown audit report:
+
+```bash
+uv run nodule-integral examples/part_solid_growth.json --markdown
+```
+
+Invalid JSON and schema validation failures return a nonzero exit code and print
+clear errors to stderr.
+
+## UI Usage
+
+Build the React/Vite UI:
+
+```bash
 npm run build
+```
+
+Run the Tauri desktop shell during development:
+
+```bash
 npm run tauri:dev
 ```
 
-The Tauri command invokes `scripts/route_case_stdin.py`, which calls the Python core. This keeps the model logic in one place.
+The UI displays the input summary, active triggers, burden axes, route, audit
+flags, route details, safety boundary, and raw audit JSON. It does not display
+diagnostic language, malignancy probability, or treatment advice.
 
-## Example input
+## Example Input
 
 ```json
 {
@@ -84,17 +111,75 @@ The Tauri command invokes `scripts/route_case_stdin.py`, which calls the Python 
 }
 ```
 
-## Example output
+## Example Output
 
 ```json
 {
-  "active_triggers": ["part_solid_trigger", "growth_trigger", "smoking_trigger"],
+  "active_triggers": ["size_trigger", "subsolid_trigger", "part_solid_trigger", "growth_trigger", "upper_lobe_trigger", "smoking_trigger"],
+  "audit_flags": [],
   "clinical_risk_burden": 7,
   "evidence_confidence": 1.0,
   "exception_burden": 0,
+  "model_version": "0.1.0",
+  "not_a_diagnosis": true,
   "route": "specialist_review",
-  "audit_flags": [],
+  "route_details": {
+    "matched_rule": "specialist_review",
+    "deciding_thresholds": [{"metric": "clinical_risk_burden", "op": ">=", "value": 4}],
+    "route_thresholds": [
+      {"metric": "clinical_risk_burden", "op": ">=", "value": 4},
+      {"metric": "exception_burden", "op": ">=", "value": 3}
+    ]
+  },
+  "ruleset_fingerprint": {
+    "algorithm": "sha256",
+    "value": "..."
+  },
   "safety_boundary": "research_sandbox_not_diagnostic",
-  "not_a_diagnosis": true
+  "trigger_details": [
+    {
+      "name": "part_solid_trigger",
+      "reason": "Part-solid morphology activates a higher-caution regime."
+    }
+  ]
 }
 ```
+
+## Development Commands
+
+```bash
+just setup
+just test
+just lint
+just typecheck
+just run
+just build
+just package
+just sign
+just release-dry-run
+```
+
+Direct quality gates:
+
+```bash
+uv run pytest
+uv run ruff check .
+uv run pyright
+npm run test
+npm run build
+cargo test
+```
+
+Router evals:
+
+```bash
+just eval
+just eval-strict
+```
+
+## Rule And Validation Docs
+
+- [Rulebook](docs/rulebook.md)
+- [Validation Notes](docs/validation.md)
+- [Safety Boundaries](docs/safety_boundaries.md)
+- [Release Checklist](docs/release_checklist.md)
