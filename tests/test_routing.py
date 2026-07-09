@@ -1,4 +1,13 @@
 from nodule_integral.report import evaluate_case
+from nodule_integral.rules import load_rule_file
+
+ALLOWED_ROUTES = {"routine_follow_up", "manual_review", "specialist_review", "blocked_review"}
+
+
+def test_routing_rules_only_define_allowed_route_labels() -> None:
+    rules = load_rule_file("routing.yaml")
+
+    assert set(rules["routes"]) == ALLOWED_ROUTES
 
 
 def test_missing_core_fields_block_review() -> None:
