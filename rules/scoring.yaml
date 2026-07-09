@@ -1,3 +1,6 @@
+# Prototype burden scoring for routing/audit only. Points and weights are
+# deterministic sandbox constants, not malignancy probabilities, treatment
+# thresholds, or guideline-derived clinical scores.
 clinical_risk_burden:
   rules:
     - name: size_6_to_8_mm

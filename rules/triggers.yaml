@@ -1,3 +1,6 @@
+# Prototype trigger rules for routing/audit only. These rules change the
+# sandbox decision regime; they are not diagnostic criteria and do not reproduce
+# a clinical guideline.
 triggers:
   size_trigger:
     condition:

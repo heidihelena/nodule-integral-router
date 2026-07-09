@@ -1,0 +1,34 @@
+{
+  "low_risk_solid.json": {
+    "route": "routine_follow_up",
+    "audit_flags": []
+  },
+  "part_solid_growth.json": {
+    "route": "specialist_review",
+    "audit_flags": []
+  },
+  "ground_glass_stable.json": {
+    "route": "routine_follow_up",
+    "audit_flags": []
+  },
+  "missing_prior_ct.json": {
+    "route": "manual_review",
+    "audit_flags": ["unknown_growth_status", "missing_prior_imaging", "missing_evidence:prior_imaging"]
+  },
+  "poor_ct_quality.json": {
+    "route": "manual_review",
+    "audit_flags": ["poor_image_quality", "missing_evidence:ct_quality"]
+  },
+  "immunosuppression_exception.json": {
+    "route": "manual_review",
+    "audit_flags": ["immunosuppression"]
+  },
+  "prior_cancer_exception.json": {
+    "route": "specialist_review",
+    "audit_flags": ["prior_cancer"]
+  },
+  "discordant_report.json": {
+    "route": "blocked_review",
+    "audit_flags": ["discordant_report"]
+  }
+}

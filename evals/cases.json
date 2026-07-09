@@ -129,7 +129,7 @@
       "prior_imaging_available": true,
       "ct_quality": "adequate",
       "morphology": ["part_solid"],
-      "missing_fields": []
+      "missing_fields": ["solid_component_mm"]
     },
     "expect": {
       "route": "blocked_review",
@@ -194,4 +194,3 @@
     }
   }
 ]
-
