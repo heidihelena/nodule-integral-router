@@ -7,11 +7,13 @@ from nodule_integral.routing import route_case
 from nodule_integral.schema import SAFETY_BOUNDARY, NoduleCase
 from nodule_integral.scoring import score_case
 from nodule_integral.triggers import evaluate_triggers
+from nodule_integral.validation import validate_case_payload
 
 MODEL_VERSION = "0.1.0"
 
 
 def evaluate_case(payload: dict[str, Any], rules_dir: Path | None = None) -> dict[str, Any]:
+    validate_case_payload(payload, rules_dir)
     case = NoduleCase.from_dict(payload)
     triggers = evaluate_triggers(case, rules_dir)
     scores = score_case(case, triggers, rules_dir)
