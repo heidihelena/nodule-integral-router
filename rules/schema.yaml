@@ -1,0 +1,95 @@
+# Prototype input contract for routing/audit only.
+# These ranges and categories support deterministic sandbox validation. They are
+# not clinical eligibility criteria, guideline thresholds, or diagnostic rules.
+required_fields:
+  - age
+  - nodule_size_mm
+  - nodule_type
+  - growth_status
+  - prior_imaging_available
+  - ct_quality
+
+categorical_fields:
+  sex:
+    - female
+    - male
+    - other
+    - unknown
+  smoking_status:
+    - never
+    - former
+    - current
+    - unknown
+  nodule_type:
+    - solid
+    - part_solid
+    - subsolid
+    - non_solid
+    - ground_glass
+  location:
+    - right_upper_lobe
+    - left_upper_lobe
+    - right_middle_lobe
+    - right_lower_lobe
+    - left_lower_lobe
+    - lingula
+    - upper_lobe
+    - lower_lobe
+    - unknown
+  growth_status:
+    - stable
+    - new
+    - growing
+    - increased
+    - unknown
+    - unavailable
+    - unclear
+  ct_quality:
+    - thin_slice
+    - good
+    - adequate
+    - limited
+    - poor
+    - inadequate
+  morphology:
+    - solid
+    - part_solid
+    - subsolid
+    - non_solid
+    - ground_glass
+    - spiculated
+
+numeric_fields:
+  age:
+    min: 0
+    max: 120
+  nodule_size_mm:
+    min: 0
+    max: 50
+  solid_component_mm:
+    min: 0
+    max: 50
+  pack_years:
+    min: 0
+    max: 200
+  nodule_count:
+    min: 1
+    max: 100
+
+integer_fields:
+  - age
+  - nodule_count
+
+boolean_fields:
+  - prior_cancer
+  - immunosuppression
+  - prior_imaging_available
+  - discordant_report
+  - thin_slice_ct_available
+
+conditional_required_fields:
+  - field: solid_component_mm
+    when:
+      field: nodule_type
+      equals: part_solid
+    rationale: Part-solid routing requires the solid-component measurement to be explicit.
